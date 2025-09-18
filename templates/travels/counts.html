@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Visitor Counter - Devi Travels{% endblock %}
+
+{% block content %}
+<!-- Simple Visitor Counter Page -->
+<section class="visitor-counter-page py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="fw-bold text-primary">Website Visits</h1>
+            <p class="text-muted">Total number of visits to our website</p>
+        </div>
+
+        <!-- Simple Counter Display -->
+        <div class="visitor-counter-section py-5 bg-primary text-white rounded mb-5">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 text-center">
+                        <div class="counter-item">
+                            <div class="counter-icon mb-3">
+                                <i class="bi bi-eye-fill" style="font-size: 4rem;"></i>
+                            </div>
+                            <h1 class="counter-number fw-bold mb-2" style="font-size: 4rem;" data-count="{{ visitor_stats.total_visits }}">{{ visitor_stats.total_visits }}</h1>
+                            <h3 class="counter-label mb-0">Total Visits</h3>
+                            <p class="mt-2 opacity-75">Every visit to devitours.com is counted</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center">
+            <a href="{% url 'home' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-house-fill me-2"></i>
+                Back to Home
+            </a>
+        </div>
+    </div>
+</section>
+
+<style>
+.counter-number {
+    animation: countUp 2s ease-out;
+}
+
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+{% endblock %}

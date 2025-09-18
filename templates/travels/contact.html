@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us - Devi Travels{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-5 bg-primary text-white">
+    <div class="container">
+        <div class="text-center">
+            <h1 class="display-4 fw-bold mb-3">We're Just a Call Away – Book Your Ride Today!</h1>
+            <p class="lead">Get in touch with us for all your travel needs</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Information -->
+<section class="contact-info-section py-5">
+    <div class="container">
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="contact-item text-center p-4">
+                    <i class="bi bi-geo-alt-fill fs-1 text-primary mb-3"></i>
+                    <h5 class="fw-bold">📍 Office Address</h5>
+                    <p class="text-muted">
+                        Devi Travels<br>
+                        No. 513, NSK Nagar Main Road<br>
+                        N.S.K. Nagar, Arumbakkam<br>
+                        Chennai - 600 106<br>
+                        Tamilnadu, India
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="contact-item text-center p-4">
+                    <i class="bi bi-telephone-fill fs-1 text-primary mb-3"></i>
+                    <h5 class="fw-bold">📞 Phone</h5>
+                    <p class="text-muted">
+                        <a href="tel:+919840378161" class="text-decoration-none">+91 98403 78161</a><br>
+                        <a href="tel:+919791031949" class="text-decoration-none">+91 97910 31949</a>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="contact-item text-center p-4">
+                    <i class="bi bi-envelope-fill fs-1 text-primary mb-3"></i>
+                    <h5 class="fw-bold">📧 Email</h5>
+                    <p class="text-muted">
+                        <a href="mailto:devitours2023@gmail.com" class="text-decoration-none">devitours2023@gmail.com</a><br>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="contact-item text-center p-4">
+                    <i class="bi bi-whatsapp fs-1 text-success mb-3"></i>
+                    <h5 class="fw-bold">📱 WhatsApp Support</h5>
+                    <p class="text-muted">
+                        <a href="https://wa.me/919840378161" class="text-decoration-none" target="_blank">+91 98403 78161</a><br>
+                        <small>Click to chat instantly</small>
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Working Hours -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6">
+                <div class="working-hours-card text-center p-4 bg-light rounded">
+                    <h4 class="fw-bold mb-3">🕐 Working Hours</h4>
+                    <p class="mb-2"><strong>Monday to Sunday:</strong> 6:00 AM – 11:00 PM</p>
+                    <p class="text-success fw-bold">24/7 Service Available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Booking Form -->
+<section class="booking-form-section py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="booking-form-card p-5">
+                    <h3 class="fw-bold text-center mb-4">Quick Booking Form</h3>
+                    <p class="text-center text-muted mb-4">Fill out the form below and we'll get back to you within 30 minutes</p>
+                    
+                    <form method="post" class="booking-form">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.name.id_for_label }}" class="form-label">Name *</label>
+                                {{ form.name }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.mobile.id_for_label }}" class="form-label">Mobile Number *</label>
+                                {{ form.mobile }}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.email.id_for_label }}" class="form-label">Email (Optional)</label>
+                                {{ form.email }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.pickup_location.id_for_label }}" class="form-label">Pickup Location *</label>
+                                {{ form.pickup_location }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.destination.id_for_label }}" class="form-label">Destination *</label>
+                                {{ form.destination }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.pickup_date.id_for_label }}" class="form-label">Date *</label>
+                                {{ form.pickup_date }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.pickup_time.id_for_label }}" class="form-label">Time *</label>
+                                {{ form.pickup_time }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.vehicle_type.id_for_label }}" class="form-label">Vehicle Type *</label>
+                                {{ form.vehicle_type }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.passengers.id_for_label }}" class="form-label">Number of Passengers *</label>
+                                {{ form.passengers }}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.number_of_days.id_for_label }}" class="form-label">No. of Days *</label>
+                                {{ form.number_of_days }}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.special_requests.id_for_label }}" class="form-label">Special Requests</label>
+                                {{ form.special_requests }}
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-send-fill me-2"></i>Submit Booking Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Section -->
+<section class="map-section py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">Find Us</h3>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.327487922447!2d80.21508877479525!3d13.078419412527925!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52669dbcb2aed1%3A0xa534ed8c4b3a0cf4!2sDevi%20Travels!5e0!3m2!1sen!2sin!4v1757152409380!5m2!1sen!2sin"
+                        width="100%" 
+                        height="400" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="rounded shadow">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Contact Options -->
+<section class="quick-contact py-5 bg-primary text-white">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h3 class="fw-bold">Need Immediate Assistance?</h3>
+        </div>
+        <div class="row g-3 justify-content-center">
+            <div class="col-auto">
+                <a href="tel:+919840378161" class="btn btn-warning btn-lg">
+                    <i class="bi bi-telephone me-2"></i>Call Now
+                </a>
+            </div>
+            <div class="col-auto">
+                <a href="https://wa.me/919840378161" class="btn btn-success btn-lg" target="_blank">
+                    <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                </a>
+            </div>
+            <div class="col-auto">
+                <a href="mailto:devitours2023@gmail.com" class="btn btn-info btn-lg">
+                    <i class="bi bi-envelope me-2"></i>Email Us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% if contact_success %}
+<!-- Success Modal -->
+<div class="modal fade" id="contactSuccessModal" tabindex="-1" aria-labelledby="contactSuccessLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title" id="contactSuccessLabel"><i class="bi bi-check-circle-fill me-2"></i>Request Submitted</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        Thank you! Your contact request has been submitted. Our team will reach out to you shortly.
+      </div>
+      <div class="modal-footer">
+        <a href="tel:+919840378161" class="btn btn-success"><i class="bi bi-telephone me-1"></i>Call Now</a>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+  
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var modalEl = document.getElementById('contactSuccessModal');
+    if (modalEl) {
+      var modal = new bootstrap.Modal(modalEl);
+      modal.show();
+    }
+  });
+  </script>
+{% endif %}
+{% endblock %}

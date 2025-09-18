@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Book Now - Devi Travels{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="page-header py-5 bg-primary text-white">
+    <div class="container">
+        <div class="text-center">
+            <h1 class="display-4 fw-bold mb-3">Book Your Ride</h1>
+            <p class="lead">Quick and easy booking process</p>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Form -->
+<section class="booking-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="booking-card p-5">
+                    <div class="text-center mb-4">
+                        <h3 class="fw-bold">Complete Your Booking</h3>
+                        <p class="text-muted">Fill in your details and we'll confirm your booking within 30 minutes</p>
+                    </div>
+                    
+                    <form method="post" id="bookingForm" class="booking-form">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="{{ form.name.id_for_label }}" class="form-label">Full Name *</label>
+                                {{ form.name }}
+                                {% if form.name.errors %}
+                                    <div class="text-danger small">{{ form.name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.mobile.id_for_label }}" class="form-label">Mobile Number *</label>
+                                {{ form.mobile }}
+                                {% if form.mobile.errors %}
+                                    <div class="text-danger small">{{ form.mobile.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.email.id_for_label }}" class="form-label">Email Address</label>
+                                {{ form.email }}
+                                {% if form.email.errors %}
+                                    <div class="text-danger small">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.pickup_location.id_for_label }}" class="form-label">Pickup Location *</label>
+                                {{ form.pickup_location }}
+                                {% if form.pickup_location.errors %}
+                                    <div class="text-danger small">{{ form.pickup_location.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.destination.id_for_label }}" class="form-label">Destination *</label>
+                                {{ form.destination }}
+                                {% if form.destination.errors %}
+                                    <div class="text-danger small">{{ form.destination.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.pickup_date.id_for_label }}" class="form-label">Pickup Date *</label>
+                                {{ form.pickup_date }}
+                                {% if form.pickup_date.errors %}
+                                    <div class="text-danger small">{{ form.pickup_date.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.pickup_time.id_for_label }}" class="form-label">Pickup Time *</label>
+                                {{ form.pickup_time }}
+                                {% if form.pickup_time.errors %}
+                                    <div class="text-danger small">{{ form.pickup_time.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.vehicle_type.id_for_label }}" class="form-label">Vehicle Type *</label>
+                                {{ form.vehicle_type }}
+                                {% if form.vehicle_type.errors %}
+                                    <div class="text-danger small">{{ form.vehicle_type.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.passengers.id_for_label }}" class="form-label">Number of Passengers *</label>
+                                {{ form.passengers }}
+                                {% if form.passengers.errors %}
+                                    <div class="text-danger small">{{ form.passengers.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-md-6">
+                                <label for="{{ form.number_of_days.id_for_label }}" class="form-label">No. of Days *</label>
+                                {{ form.number_of_days }}
+                                {% if form.number_of_days.errors %}
+                                    <div class="text-danger small">{{ form.number_of_days.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div class="col-12">
+                                <label for="{{ form.special_requests.id_for_label }}" class="form-label">Special Requests</label>
+                                {{ form.special_requests }}
+                                {% if form.special_requests.errors %}
+                                    <div class="text-danger small">{{ form.special_requests.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-calendar-check me-2"></i>Submit Booking Request
+                            </button>
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                By submitting this form, you agree to our terms and conditions. 
+                                We'll contact you within 30 minutes to confirm your booking.
+                            </small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Benefits -->
+<section class="booking-benefits py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h3 class="fw-bold">Why Book With Us?</h3>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="benefit-item text-center p-3">
+                    <i class="bi bi-clock fs-2 text-primary mb-3"></i>
+                    <h6 class="fw-bold">Quick Response</h6>
+                    <p class="small text-muted">Confirmation within 30 minutes</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="benefit-item text-center p-3">
+                    <i class="bi bi-currency-rupee fs-2 text-primary mb-3"></i>
+                    <h6 class="fw-bold">Best Rates</h6>
+                    <p class="small text-muted">Competitive pricing guaranteed</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="benefit-item text-center p-3">
+                    <i class="bi bi-shield-check fs-2 text-primary mb-3"></i>
+                    <h6 class="fw-bold">Safe & Secure</h6>
+                    <p class="small text-muted">Verified drivers and vehicles</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="benefit-item text-center p-3">
+                    <i class="bi bi-headset fs-2 text-primary mb-3"></i>
+                    <h6 class="fw-bold">24/7 Support</h6>
+                    <p class="small text-muted">Round the clock assistance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Contact -->
+<section class="emergency-contact py-5 bg-warning">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h4 class="fw-bold mb-2">Need Immediate Booking?</h4>
+                <p class="mb-0">Call us directly for instant confirmation and emergency bookings</p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+                <a href="tel:+919840378161" class="btn btn-dark btn-lg">
+                    <i class="bi bi-telephone me-2"></i>+91 98403 78161
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set minimum date to today
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.querySelector('input[type="date"]');
+    if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+    }
+});
+</script>
+{% endblock %}
