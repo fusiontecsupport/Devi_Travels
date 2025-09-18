@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Devi Travels - Reliable Car Rental Services in Chennai{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    {% load static %}
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'img/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top border-bottom navbar-branding">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex flex-column align-items-center" href="{% url 'home' %}">
+                <img src="{% static 'img/logo.png' %}" alt="Devi Travels" class="brand-logo">
+                <span class="brand-slogan text-muted">Be Comfort - Be Safe</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'fleet' %}active{% endif %}" href="{% url 'fleet' %}">Fleet</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'packages' %}active{% endif %}" href="{% url 'packages' %}">Packages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'testimonials' %}active{% endif %}" href="{% url 'testimonials' %}">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-warning ms-2 btn-book-now" href="{% url 'book_now' %}">
+                            <i class="bi bi-calendar-check me-1"></i>Book Now
+                        </a>
+                    </li>
+                    
+                    <!-- Total Visits indicator -->
+                    <li class="nav-item d-flex align-items-center ms-2">
+                        <div class="visits-indicator-card d-flex flex-column align-items-center justify-content-center text-center bg-white border rounded-3 shadow-sm px-2 py-1"
+                             style="min-width: 84px; line-height: 1.1;">
+                            <div class="text-muted" style="font-size: 0.72rem;">Total Visits</div>
+                            <div class="d-flex flex-column align-items-center">
+                                <span class="counter-number fw-semibold" data-count="{{ visitor_stats.total_visits }}" style="font-size: 0.95rem;">{{ visitor_stats.total_visits }}</span>
+                                <i class="bi bi-eye-fill text-primary" style="font-size: 0.9rem;" title="Total Visits"></i>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        {# Messages disabled per requirement #}
+        {#
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+        #}
+        
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    {% comment %} <h5 class="fw-bold mb-3 d-flex align-items-center">
+                        <img src="{% static 'img/logo.png' %}" alt="Devi Travels" class="footer-logo me-2">
+                    </h5> {% endcomment %}
+                    <p>Your trusted car rental partner in Chennai. We provide reliable, safe, and comfortable transportation solutions for all your travel needs.</p>
+                    <div class="social-links">
+                        <a href="tel:+919840378161" class="text-light me-3" title="Call us"><i class="bi bi-telephone-fill"></i></a>
+                        <a href="mailto:devitours2023@gmail.com" class="text-light me-3" title="Email us"><i class="bi bi-envelope-fill"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 mb-4">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'home' %}" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="{% url 'about' %}" class="text-light text-decoration-none">About Us</a></li>
+                        <li><a href="{% url 'fleet' %}" class="text-light text-decoration-none">Fleet</a></li>
+                        <li><a href="{% url 'packages' %}" class="text-light text-decoration-none">Packages</a></li>
+                        <li><a href="{% url 'contact' %}" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check-circle-fill text-warning me-2"></i>Local City Travel</li>
+                        <li><i class="bi bi-check-circle-fill text-warning me-2"></i>Airport Transfer</li>
+                        <li><i class="bi bi-check-circle-fill text-warning me-2"></i>Outstation Trips</li>
+                        <li><i class="bi bi-check-circle-fill text-warning me-2"></i>Corporate Rentals</li>
+                        <li><i class="bi bi-check-circle-fill text-warning me-2"></i>Wedding Cars</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h6 class="fw-bold mb-3">Contact Info</h6>
+                    <div class="contact-info">
+                        <p><i class="bi bi-telephone text-warning me-2"></i>+91 98403 78161</p>
+                        <p><i class="bi bi-envelope text-warning me-2"></i>devitours2023@gmail.com</p>
+                        <p><i class="bi bi-geo-alt text-warning me-2"></i>Chennai, Tamil Nadu</p>
+                        <p><i class="bi bi-clock text-warning me-2"></i>24/7 Service Available</p>
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0" style="font-size: 0.75rem;">&copy; 2025 Developed and Maintained by <a href="https://fusiontecsoftware.com/" class="text-warning text-decoration-none" target="_blank">FusiontecSoftware</a>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
