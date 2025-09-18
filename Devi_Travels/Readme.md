@@ -1,1 +1,0 @@
-echo "# Devi Travels Project" > README.md
